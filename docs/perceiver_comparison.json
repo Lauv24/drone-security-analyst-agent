@@ -1,0 +1,179 @@
+[
+  {
+    "frame_id": 100000,
+    "clip": "VID-house_car_day",
+    "image": "house_car_day_000000.jpg",
+    "gemini_caption": "An aerial view shows a large house with a courtyard containing parked vehicles and surrounding green grounds.",
+    "gemini_objects": 5,
+    "gemini_object_names": [
+      "Black suv",
+      "Grey suv",
+      "House",
+      "Silver car",
+      "White car"
+    ],
+    "blip_caption": "an aerial security camera view of a house in the village of ve - sur - ve - sur - sur",
+    "yolo": "Black bus, Green car, Brown truck x2, Grey bus, Grey truck",
+    "yolo_objects": 6,
+    "clip_zero_shot": "a house with a car in the driveway",
+    "clip_score": 0.329,
+    "local_s": 27.56,
+    "clip_s": 2.46
+  },
+  {
+    "frame_id": 100002,
+    "clip": "VID-house_car_day",
+    "image": "house_car_day_000200.jpg",
+    "gemini_caption": "An aerial view of a residential property showing a house, several parked vehicles on the driveway and roadside, and surrounding green land.",
+    "gemini_objects": 5,
+    "gemini_object_names": [
+      "Black suv",
+      "Grey car",
+      "Grey suv",
+      "House"
+    ],
+    "blip_caption": "an aerial security camera view of a house in the countryside",
+    "yolo": "Grey car, Grey bus, Black bus, Black car, Brown truck, Grey truck, Black truck",
+    "yolo_objects": 7,
+    "clip_zero_shot": "a house with a car in the driveway",
+    "clip_score": 0.338,
+    "local_s": 5.15,
+    "clip_s": 0.51
+  },
+  {
+    "frame_id": 100004,
+    "clip": "VID-house_car_day",
+    "image": "house_car_day_000400.jpg",
+    "gemini_caption": "An aerial view of a residential property with a house and a parked vehicle in the driveway.",
+    "gemini_objects": 2,
+    "gemini_object_names": [
+      "Grey car",
+      "House"
+    ],
+    "blip_caption": "an aerial security camera view of a house in the village of ve - sur - ve - sur - sur",
+    "yolo": "Brown truck",
+    "yolo_objects": 1,
+    "clip_zero_shot": "a house with a car in the driveway",
+    "clip_score": 0.324,
+    "local_s": 8.43,
+    "clip_s": 0.59
+  },
+  {
+    "frame_id": 100008,
+    "clip": "VID-carpark_busy_day",
+    "image": "carpark_busy_day_000000.jpg",
+    "gemini_caption": "An aerial view of a crowded parking lot with numerous parked vehicles and a few people walking.",
+    "gemini_objects": 1,
+    "gemini_object_names": [
+      "Person"
+    ],
+    "blip_caption": "an aerial security camera view of a parking lot",
+    "yolo": "Black car x2, White truck, White bus",
+    "yolo_objects": 4,
+    "clip_zero_shot": "a parking lot full of cars",
+    "clip_score": 0.375,
+    "local_s": 3.38,
+    "clip_s": 0.37
+  },
+  {
+    "frame_id": 100009,
+    "clip": "VID-carpark_busy_day",
+    "image": "carpark_busy_day_000072.jpg",
+    "gemini_caption": "An aerial view showing a large parking lot with numerous parked vehicles and a few pedestrians walking.",
+    "gemini_objects": 5,
+    "gemini_object_names": [
+      "Black car",
+      "Blue car",
+      "Person",
+      "Red car",
+      "White car"
+    ],
+    "blip_caption": "an aerial security camera view of a parking lot",
+    "yolo": "Grey car x2, Black car, Person",
+    "yolo_objects": 4,
+    "clip_zero_shot": "a parking lot full of cars",
+    "clip_score": 0.376,
+    "local_s": 4.23,
+    "clip_s": 0.48
+  },
+  {
+    "frame_id": 100010,
+    "clip": "VID-carpark_busy_day",
+    "image": "carpark_busy_day_000144.jpg",
+    "gemini_caption": "An aerial view of a crowded parking lot with numerous parked vehicles of various colors.",
+    "gemini_objects": 0,
+    "gemini_object_names": [],
+    "blip_caption": "an aerial security camera view of a parking lot",
+    "yolo": "Grey car",
+    "yolo_objects": 1,
+    "clip_zero_shot": "a parking lot full of cars",
+    "clip_score": 0.378,
+    "local_s": 3.52,
+    "clip_s": 0.51
+  },
+  {
+    "frame_id": 100013,
+    "clip": "VID-carpark_night",
+    "image": "carpark_night_000000.jpg",
+    "gemini_caption": "An aerial overhead view of a parking lot at night with multiple parked and moving vehicles.",
+    "gemini_objects": 14,
+    "gemini_object_names": [
+      "Black car",
+      "Red car",
+      "Silver car",
+      "Silver van",
+      "White car"
+    ],
+    "blip_caption": "an aerial security camera view of the scene of the shooting at the scene of the shooting",
+    "yolo": "Grey car x2",
+    "yolo_objects": 2,
+    "clip_zero_shot": "a dark night-time aerial photo of a car park with lights",
+    "clip_score": 0.309,
+    "local_s": 5.34,
+    "clip_s": 1.63
+  },
+  {
+    "frame_id": 100016,
+    "clip": "VID-carpark_night",
+    "image": "carpark_night_000360.jpg",
+    "gemini_caption": "An aerial view shows a parking lot with multiple cars, vans, and motorcycles parked at night.",
+    "gemini_objects": 9,
+    "gemini_object_names": [
+      "Black car",
+      "Person",
+      "Red car",
+      "Silver car",
+      "Silver van",
+      "White car"
+    ],
+    "blip_caption": "an aerial security camera view of a car crash on the corner of a street in the bronx",
+    "yolo": "Black car x4, Grey car x2",
+    "yolo_objects": 6,
+    "clip_zero_shot": "a dark night-time aerial photo of a car park with lights",
+    "clip_score": 0.323,
+    "local_s": 4.78,
+    "clip_s": 0.36
+  },
+  {
+    "frame_id": 100019,
+    "clip": "VID-carpark_night",
+    "image": "carpark_night_000720.jpg",
+    "gemini_caption": "An aerial view showing multiple parked cars and motorcycles in a lot at night.",
+    "gemini_objects": 15,
+    "gemini_object_names": [
+      "Black car",
+      "Motorcycle",
+      "Orange car",
+      "Person",
+      "Silver car",
+      "Silver van"
+    ],
+    "blip_caption": "an aerial security camera view of a car crash on the corner of a street in san",
+    "yolo": "Grey car x2, Green car, Black car",
+    "yolo_objects": 4,
+    "clip_zero_shot": "a dark night-time aerial photo of a car park with lights",
+    "clip_score": 0.307,
+    "local_s": 3.47,
+    "clip_s": 0.35
+  }
+]

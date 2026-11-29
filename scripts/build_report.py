@@ -1,4 +1,4 @@
-"""Build docs/report.pdf from live project data (benchmark, perceiver comparison, agent transcript).
+﻿"""Build docs/report.pdf from live project data (benchmark, perceiver comparison, agent transcript).
 
     python scripts/build_report.py [--videos "<drive link>"]
 """
@@ -28,6 +28,12 @@ def md_inline(s: str) -> str:
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"`(.+?)`", r"<font face='Courier'>\1</font>", s)
     return s
+
+
+def cell(s: str) -> str:
+    """Table cell: keep intentional <b>/<i> tags, escape everything else."""
+    s = re.sub(r"</?[bi]>|\*\*", "", str(s))     # fpdf2 tables don't support nested inline tags
+    return esc(s)
 
 
 class Report(FPDF):
@@ -63,7 +69,7 @@ def table(rows, header, widths=None):
     h = "<table width='100%' border='1' cellpadding='3'><thead><tr>" + "".join(
         f"<th width='{x}%'>{esc(c)}</th>" for c, x in zip(header, w)) + "</tr></thead><tbody>"
     for r in rows:
-        h += "<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>"
+        h += "<tr>" + "".join(f"<td>{cell(c)}</td>" for c in r) + "</tr>"
     return h + "</tbody></table>"
 
 
@@ -92,6 +98,9 @@ def main():
     pdf.set_auto_page_break(True, margin=15)
     pdf.set_margins(16, 14, 16)
 
+    def mc(*a, **k):
+        pdf.multi_cell(*a, new_x="LMARGIN", new_y="NEXT", **k)
+
     def H(html_s):
         pdf.write_html(html_s, tag_styles=None)
 
@@ -99,17 +108,17 @@ def main():
     pdf.add_page()
     pdf.set_font("Body", "B", 24)
     pdf.ln(30)
-    pdf.multi_cell(0, 12, "Drone Security Analyst Agent", align="C")
+    mc(0, 12, "Drone Security Analyst Agent", align="C")
     pdf.set_font("Body", "", 14)
-    pdf.multi_cell(0, 8, "Prototype report - FlytBase AI Engineer assignment", align="C")
+    mc(0, 8, "Prototype report - FlytBase AI Engineer assignment", align="C")
     pdf.ln(6)
     pdf.set_font("Body", "", 12)
-    pdf.multi_cell(0, 7, "Manav Gandhi\n30 November 2026", align="C")
+    mc(0, 7, "Manav Gandhi\n30 November 2026", align="C")
     pdf.ln(10)
     pdf.image(str(DOCS / "img" / "architecture.png"), x=16, w=178)
     pdf.ln(4)
     pdf.set_font("Body", "", 10)
-    pdf.multi_cell(0, 5.5, "Code: https://github.com/Lauv24/drone-security-analyst-agent (private; assignments@flytbase.com added)\n"
+    mc(0, 5.5, "Code: https://github.com/Lauv24/drone-security-analyst-agent (private; assignments@flytbase.com added)\n"
                            f"Demo videos: {a.videos}", align="C")
 
     pdf.set_font("Body", "", 10)
@@ -207,9 +216,13 @@ to propose this architecture and then challenged it; coverage-aware departures a
 and even a make/model (a grey Land Rover Defender in the house clip). Its structured output plugs directly into the tracker.
 Chosen as the main VLM.</li>
 <li><b>BLIP</b> produces fluent but generic captions ("a parking lot"). It gives no attributes and no counts, so it is not enough for security logs.</li>
-<li><b>YOLOv8n (COCO)</b> is free, fast and private, but it <b>almost completely fails on nadir aerial views</b>: 0 cars at the
-default 640 px, and only 1-2 of ~300 at 1280 px, because cars are a few pixels wide. This was a key finding. A production system needs a detector
-fine-tuned on aerial data (VisDrone / DOTA) or an open-vocabulary detector.</li>
+<li><b>YOLOv8n (COCO)</b> is free, fast and private, but it <b>largely fails on nadir aerial views</b>. In the busy car park
+(~300 cars) it found <b>0 cars at the default 640 px</b>, and only 1-4 per frame at 1280 px, because cars are a few pixels wide.
+It does better on the lower-altitude house clip. A production system needs a detector fine-tuned on aerial data (VisDrone / DOTA)
+or an open-vocabulary detector.</li>
+<li><b>Honest limitation of the VLM:</b> Gemini describes dense scenes well ("crowded parking lot, a few pedestrians") but lists
+<i>representative</i> objects rather than counting every car. Exact counting is a detector's job; scene understanding and
+attributes are the VLM's job. The two are complementary.</li>
 <li><b>CLIP vs BLIP:</b> they solve different problems. BLIP <i>generates</i> text; CLIP <i>embeds</i> text and images in one space.
 I use <b>CLIP for retrieval</b>: a typed query finds real frames by their pixels and simulated frames by their descriptions, and the
 zero-shot scene labels above are a free sanity check. The VLM does the understanding, CLIP does the search.</li>
@@ -246,11 +259,15 @@ follow-up questions work without tool chatter filling the context.</p>
             pdf.image(img, x=16, y=y, w=55)
             pdf.set_xy(75, y)
             pdf.set_font("Body", "", 9)
-            pdf.multi_cell(119, 4.8, f"{mid}  |  frame {fid}  |  {ts}\n{cap[:420]}")
+            mc(119, 4.8, f"{mid}  |  frame {fid}  |  {ts}\n{cap[:420]}")
             pdf.set_y(max(pdf.get_y(), y + 33) + 3)
         if valerts:
             H("<p>Alerts raised on the real clips (night clip mapped to the main gate at 23:59):</p>")
             H(table([[t, s.upper(), m] for t, s, m in valerts[:8]], ["Time", "Severity", "Alert"], [10, 13, 77]))
+            H(f"<p><b>Lesson:</b> a public car park mapped onto a private property's gate is a worst case. Every vehicle is "
+              f"'unknown', so the rules raised {len(valerts)} alerts in 36 seconds of footage, and motorcycles without a colour "
+              "could not be re-identified. The rules behave as specified, but the right product behaviour is <b>aggregation</b> "
+              "(\"9 unidentified vehicles at main gate\") plus appearance-based re-ID. Both are listed as next steps.</p>")
 
     if transcript:
         pdf.add_page()
@@ -269,7 +286,7 @@ follow-up questions work without tool chatter filling the context.</p>
 
     # ------------------------------------------------------------- 7 testing
     pdf.add_page()
-    q = bench["query_ms (median, max)"]
+    qv = [v[0] for v in bench["query_ms (median, max)"].values()]   # medians in insertion order
     H(f"""
 <h1>7. Testing and scalability</h1>
 <p><b>42 pytest tests</b> (about 6 s, offline, deterministic) across parser, tracker, rules, end-to-end, index, agent, NL rules,
@@ -284,9 +301,9 @@ GPS glitch (geofence breach), altitude spike, LLM unavailable (offline fallback)
         ["Frames / days", f"{bench['frames']:,} / {bench['days']:.0f} (15-min patrols + random traffic)"],
         ["Throughput", f"{bench['throughput_fps']:,.0f} frames/s (p50 {bench['per_frame_ms_p50']} ms, p99 {bench['per_frame_ms_p99']} ms)"],
         ["Index", f"{bench['db_mb']} MB SQLite, {bench['index']['detections']:,} detections, {bench['index']['tracks']} tracks, {bench['index']['alerts']} alerts"],
-        ["find_objects('truck')", f"{q[\"find_objects('truck')\"][0]} ms"],
-        ["person 22:00-02:00", f"{q['find_objects(person, 22:00-02:00)'][0]} ms"],
-        ["FTS keyword / semantic / hybrid", f"{q[\"fts('hoodie gate')\"][0]} / {q[\"semantic('someone lurking at the gate')\"][0]} / {q[\"hybrid('smoke near shed')\"][0]} ms"],
+        ["find_objects('truck')", f"{qv[0]} ms"],
+        ["person 22:00-02:00", f"{qv[1]} ms"],
+        ["FTS keyword / semantic / hybrid", f"{qv[3]} / {qv[4]} / {qv[5]} ms"],
         ["Agent briefing", f"{bench['briefing_chars']} chars with {bench['memory_blocks']} six-hour blocks"],
     ], ["Metric", "Value"], [30, 70]))
     H("""
