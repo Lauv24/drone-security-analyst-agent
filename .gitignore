@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+data/*.db
+data/*.db-*
+data/video_frames/
+data/benchmark*
+*.pt
+!data/sample_video/
+.streamlit/secrets.toml

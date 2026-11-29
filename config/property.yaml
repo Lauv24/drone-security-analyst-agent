@@ -1,0 +1,38 @@
+# Site model for the monitored property.
+# Local coordinates are metres (x = east, y = north) from the south-west corner of the plot.
+# They are converted to lat/lon around `origin` so telemetry looks like real GPS.
+
+name: "Sample Residential Estate"
+timezone: "Asia/Kolkata"
+origin: {lat: 18.5600, lon: 73.8000}
+bounds: {x0: 0, y0: 0, x1: 120, y1: 80}        # geofence for the drone
+
+# Zones are checked in order; first match wins.
+zones:
+  - {id: main_gate,       name: "main gate",        x0: 0,   y0: 0,  x1: 15,  y1: 15}
+  - {id: driveway,        name: "driveway",         x0: 15,  y0: 0,  x1: 55,  y1: 15}
+  - {id: garage,          name: "garage",           x0: 55,  y0: 0,  x1: 80,  y1: 20}
+  - {id: front_door,      name: "front door",       x0: 30,  y0: 15, x1: 55,  y1: 30}
+  - {id: dock,            name: "drone dock",       x0: 85,  y0: 25, x1: 100, y1: 40}
+  - {id: house,           name: "house roof",       x0: 30,  y0: 30, x1: 80,  y1: 55}
+  - {id: backyard,        name: "backyard",         x0: 30,  y0: 55, x1: 100, y1: 70}
+  - {id: perimeter_north, name: "north perimeter",  x0: 0,   y0: 70, x1: 120, y1: 80}
+  - {id: perimeter_east,  name: "east perimeter",   x0: 105, y0: 0,  x1: 120, y1: 70}
+  - {id: perimeter_west,  name: "west perimeter",   x0: 0,   y0: 15, x1: 30,  y1: 70}
+
+# Patrol route flown on every mission (dock -> waypoints -> dock)
+patrol_route: [main_gate, driveway, garage, front_door, backyard, perimeter_north, perimeter_east]
+
+# Objects that belong on site. Known objects are still logged but do not raise "unknown" alerts.
+known_vehicles:
+  - {plate: "MH12XY9876", name: "Owner's white Toyota Innova"}
+known_people:
+  - {attributes: ["green uniform"], name: "Gardener", allowed_hours: ["08:00", "18:00"]}
+  - {attributes: ["security uniform"], name: "Night guard", allowed_hours: ["20:00", "08:00"]}
+
+tracking:
+  # A tracked object is considered to have LEFT once its zone was observed
+  # this many times in a row without seeing it (coverage-aware absence).
+  missed_passes_to_depart: 2
+  # Fallback when coverage is unknown (e.g. real video): gap that starts a new visit.
+  visit_gap_minutes: 120

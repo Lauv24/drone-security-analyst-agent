@@ -1,0 +1,103 @@
+# Security & safety alert rules.
+# First draft generated with Claude Code from the assignment examples, then reviewed/tuned by hand.
+#
+# Observation rules ("when") are evaluated on every tracked detection.
+# Telemetry rules ("telemetry") are evaluated on every telemetry sample.
+# Each rule fires at most once per (rule, object, visit) - or once per cooldown for telemetry.
+#
+# Templating fields: {name} {zone_name} {time} {visits} {dwell_min} {value}
+
+rules:
+  - id: night_loitering
+    severity: critical
+    description: Same person stays in one zone for a long time at night
+    when:
+      categories: [person]
+      time_window: ["22:00", "06:00"]
+      min_dwell_minutes: 10
+      known: false
+    message: "{name} loitering at {zone_name}, {time} (on site {dwell_min} min)"
+    recommendation: "Dispatch guard to {zone_name}, switch on floodlights, keep drone hovering and recording."
+
+  - id: perimeter_intrusion
+    severity: high
+    description: Unknown person near the perimeter at night
+    when:
+      categories: [person]
+      zones: [perimeter_north, perimeter_east, perimeter_west, backyard]
+      time_window: ["21:00", "06:00"]
+      known: false
+    message: "{name} near {zone_name} at night, {time}"
+    recommendation: "Verify on live feed, trigger siren if movement continues, notify owner."
+
+  - id: unknown_vehicle_night
+    severity: high
+    description: Unrecognised vehicle on the property at night
+    when:
+      categories: [vehicle]
+      time_window: ["22:00", "06:00"]
+      known: false
+    message: "Unidentified vehicle ({name}) at {zone_name}, {time}"
+    recommendation: "Capture plate with zoom pass, notify owner and security desk."
+
+  - id: repeat_unknown_vehicle
+    severity: medium
+    description: Same unknown vehicle enters more than once in a day
+    when:
+      categories: [vehicle]
+      min_visits: 2
+      known: false
+    message: "{name} entered {visits} times today (latest at {zone_name}, {time})"
+    recommendation: "Ask owner to confirm whether this vehicle is expected; add it to known list if so."
+
+  - id: fire_or_smoke
+    severity: critical
+    description: Fire or smoke visible anywhere
+    when:
+      labels: [fire, smoke, flames]
+    message: "Fire/smoke hazard: {name} seen at {zone_name}, {time}"
+    recommendation: "Call emergency services, alert occupants, keep drone at safe altitude streaming."
+
+  - id: gate_open_after_hours
+    severity: medium
+    description: Main gate left open after hours
+    when:
+      labels: [gate]
+      state: open
+      time_window: ["21:00", "06:00"]
+    message: "Main gate open after hours at {zone_name}, {time}"
+    recommendation: "Close gate remotely or ask guard to close it."
+
+  - id: fence_climbing
+    severity: critical
+    description: Someone climbing or tampering with fence or wall
+    when:
+      categories: [person]
+      actions_any: [climbing, tampering, jumping]
+    message: "{name} {value} at {zone_name}, {time}"
+    recommendation: "Trigger siren, notify police and owner, track with drone."
+
+  # ---------------- Drone safety (telemetry) ----------------
+  - id: drone_battery_low
+    severity: high
+    description: Drone battery low during mission
+    telemetry: {field: battery_pct, op: "<", value: 20}
+    cooldown_minutes: 30
+    message: "Drone battery low ({value}%), {time} - returning to dock"
+    recommendation: "Abort patrol and return to dock; resume after charge."
+
+  - id: drone_geofence_breach
+    severity: high
+    description: Drone position outside the property geofence
+    telemetry: {field: outside_geofence, op: "==", value: true}
+    cooldown_minutes: 10
+    message: "Drone outside geofence at {time} - check GPS"
+    recommendation: "Switch to RTK/vision positioning or return to dock."
+
+  - id: drone_altitude_limit
+    severity: medium
+    description: Altitude above legal / configured ceiling
+    telemetry: {field: altitude_m, op: ">", value: 60}
+    cooldown_minutes: 10
+    message: "Drone altitude {value} m above 60 m limit, {time}"
+    recommendation: "Descend to patrol altitude."

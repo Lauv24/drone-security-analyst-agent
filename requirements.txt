@@ -1,0 +1,23 @@
+# Core (always needed) - runs fully offline with simulated frames
+pyyaml>=6.0
+pydantic>=2.6
+python-dotenv>=1.0
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+rich>=13.7
+
+# Agent / LLM (free tiers: Google AI Studio Gemini, Groq)
+langchain>=0.3
+langchain-core>=0.3
+langgraph>=0.2
+langchain-google-genai>=2.0
+langchain-groq>=0.2
+
+# Dashboard + reporting
+streamlit>=1.38
+plotly>=5.20
+fpdf2>=2.7
+
+# Testing
+pytest>=8.0

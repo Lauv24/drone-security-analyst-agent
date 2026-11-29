@@ -1,0 +1,47 @@
+{
+  "frames": 10015,
+  "days": 5.0,
+  "embedder": "hash-384",
+  "total_s": 7.4,
+  "throughput_fps": 1352.2,
+  "per_frame_ms_p50": 0.355,
+  "per_frame_ms_p99": 4.163,
+  "index": {
+    "frames": 10015,
+    "detections": 3369,
+    "tracks": 463,
+    "events": 2257,
+    "alerts": 492,
+    "embeddings": 10015,
+    "missions": 480
+  },
+  "db_mb": 24.53,
+  "query_ms (median, max)": {
+    "find_objects('truck')": [
+      2.06,
+      4.87
+    ],
+    "find_objects(person, 22:00-02:00)": [
+      8.5,
+      11.84
+    ],
+    "alerts(high)": [
+      2.78,
+      4.74
+    ],
+    "fts('hoodie gate')": [
+      17.67,
+      23.74
+    ],
+    "semantic('someone lurking at the gate')": [
+      2.62,
+      167.26
+    ],
+    "hybrid('smoke near shed')": [
+      17.25,
+      17.59
+    ]
+  },
+  "briefing_chars": 3995,
+  "memory_blocks": 20
+}
