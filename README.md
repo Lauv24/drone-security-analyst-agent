@@ -12,6 +12,11 @@ video through a VLM). It then:
 Everything uses **free** tools: the Google Gemini free tier (VLM + agent LLM), plus local CLIP, BLIP and YOLOv8n on CPU.
 With no API key the whole system still runs offline, using deterministic fallbacks.
 
+**Demo videos (with voiceover, ~16 min):** [Google Drive folder](https://drive.google.com/drive/folders/1dhID9ZGU1aBQOudJAL57VQpDqx34XdND?usp=sharing)
+1. Problem, design and the full patrol day · 2. Real drone video with a VLM (Gemini vs BLIP vs YOLO vs CLIP) ·
+3. Frame index, agent Q&A, context management · 4. Tests and 10,000-frame benchmark · 5. Dashboard, plain-English rules with backtest
+**Report:** [docs/report.pdf](docs/report.pdf)
+
 ![Architecture](docs/img/architecture.png)
 
 > Docs: [Feature spec](docs/FEATURE_SPEC.md) · [Architecture & diagrams](docs/ARCHITECTURE.md) ·

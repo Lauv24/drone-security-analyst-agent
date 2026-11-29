@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW, DASH, OUT = ROOT / "videos" / "raw", ROOT / "videos" / "dash", ROOT / "videos"
 W, H, FPS = 1920, 1080, 25
 WPS = 2.3            # assumed speaking rate (words / second) for sizing segments
+# Optional per-segment durations fitted to the recorded voice (written by scripts/voice_pipeline.py)
+_DUR = ROOT / "my_notes" / "voice" / "clean" / "durations.json"
+DUR_OVERRIDE = json.loads(_DUR.read_text()) if _DUR.exists() else {}
 
 BG, PANEL, FG, DIM = (17, 20, 28), (28, 33, 45), (226, 232, 240), (130, 140, 160)
 ACC, GREEN, RED, YEL, CYAN, ORANGE = (96, 165, 250), (74, 222, 128), (248, 113, 113), (250, 204, 21), (103, 232, 249), (251, 146, 60)
@@ -53,6 +56,8 @@ class Seg:
 
     @property
     def dur(self) -> float:
+        if self.sid in DUR_OVERRIDE:
+            return DUR_OVERRIDE[self.sid]
         return max(self.min_dur, len(self.say.split()) / WPS + 2.5)
 
     def frames(self):
@@ -546,7 +551,7 @@ def videos():
              "visits, which is the entered twice requirement. The owner's Innova is one object across the whole day."),
         Clip("5.4", "Alerts timeline", DASH / "alerts.webm", -15,
              "The alerts page shows every alert on a timeline by zone, with the rule that fired, the frame as evidence, and the recommendation."),
-        Clip("5.5", "Plain-English rule + backtest", DASH / "rules.webm", 3.0,
+        Clip("5.5", "Plain-English rule + backtest", DASH / "rules.webm", -40, speed=1.3, say=
              "This is the feature I am most happy about. A property owner should not edit YAML. They just type the rule in English. Gemini converts "
              "it into a rule, which is validated with a Pydantic schema, so it cannot inject random logic. Before enabling it, we backtest it on "
              "today's footage, and it says this rule would have fired one time, at 2:35. So the owner sees whether a rule is too noisy before it goes live.",
@@ -603,12 +608,19 @@ def main(which):
     md = ["# Timed voiceover script", "",
           "Each video shows a blue badge (e.g. **1.5**) in the bottom-left corner. When that badge appears, read the matching part below.",
           "The timings leave enough room to speak calmly. If you finish early, just pause; if you are slower, that is fine too.", ""]
+    starts = {}
     for num in which:
         vt, segs = V[num]
         tl = render(num, vt, segs)
+        starts.update({s.sid: a for s, a, b in tl})
         md += [f"## Video {num} — {vt.split('· ', 1)[-1]}  (videos/video{num}.mp4, {mmss(tl[-1][2])})", ""]
         for s, a, b in tl:
             md += [f"**[{s.sid}] {mmss(a)} – {mmss(b)} · {s.title}**", "", s.say, ""]
+    if DUR_OVERRIDE:                                   # voice-fitted render: keep the hand-edited script, save start times
+        f = _DUR.parent / "starts.json"
+        prev = json.loads(f.read_text()) if f.exists() else {}
+        f.write_text(json.dumps({**prev, **starts}, indent=1))
+        return
     if len(which) == 5:
         (ROOT / "my_notes" / "VOICEOVER_TIMED.md").write_text("\n".join(md), encoding="utf-8")
         print("wrote my_notes/VOICEOVER_TIMED.md")
