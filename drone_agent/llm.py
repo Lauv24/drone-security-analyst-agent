@@ -1,4 +1,4 @@
-﻿"""LLM / VLM provider factory (free tiers only).
+"""LLM / VLM provider factory (free tiers only).
 
 Priority: Google Gemini (AI Studio free tier, multimodal) -> Groq (free tier, Llama) -> None.
 When no key is configured the system still runs end-to-end using deterministic
@@ -35,10 +35,14 @@ def provider_name() -> str:
     return "offline"
 
 
-@lru_cache(maxsize=4)
 def get_chat_model(temperature: float = 0.0, provider: str | None = None):
-    """Return a LangChain chat model, or None when running offline."""
-    provider = provider or provider_name()
+    """Return a LangChain chat model, or None when running offline.
+    Cached per provider, so a key added later (e.g. Streamlit secrets) is picked up without a restart."""
+    return _chat_model(temperature, provider or provider_name())
+
+
+@lru_cache(maxsize=8)
+def _chat_model(temperature: float, provider: str):
     if provider == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
         key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
@@ -50,10 +54,13 @@ def get_chat_model(temperature: float = 0.0, provider: str | None = None):
     return None
 
 
-@lru_cache(maxsize=1)
 def get_vision_model():
     """Multimodal model for frame understanding (Gemini only on free tiers)."""
-    key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    return _vision_model(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"))
+
+
+@lru_cache(maxsize=2)
+def _vision_model(key: str | None):
     if not key:
         return None
     from langchain_google_genai import ChatGoogleGenerativeAI
