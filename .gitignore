@@ -4,8 +4,8 @@ __pycache__/
 .env
 .pytest_cache/
 data/*.db
+!data/video_index.db
 data/*.db-*
-data/video_frames/
 data/benchmark*
 *.pt
 !data/sample_video/

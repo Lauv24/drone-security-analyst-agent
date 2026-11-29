@@ -91,7 +91,13 @@ def embedder_for_index(index):
     row = index.db.execute("SELECT model FROM embeddings LIMIT 1").fetchone()
     if not row:
         return None
-    return get_embedder("clip" if row[0].startswith("clip") else "hash")
+    if not row[0].startswith("clip"):
+        return get_embedder("hash")
+    try:
+        return get_embedder("clip")
+    except Exception as e:      # index built with CLIP but torch/transformers not installed (e.g. light cloud deploy)
+        print(f"[embeddings] CLIP unavailable ({e.__class__.__name__}); semantic search falls back to keywords")
+        return None
 
 
 @lru_cache(maxsize=2)

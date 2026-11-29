@@ -62,4 +62,4 @@ def video_frames(video: str | Path, site: Site, start: datetime, every_s: float 
         night = ts.hour >= 18 or ts.hour < 6
         tel = Telemetry(timestamp=ts, lat=lat, lon=lon, x_m=x, y_m=y, altitude_m=35.0, battery_pct=max(20, 100 - i * 0.5),
                         mission_id=mission_id, waypoint=zone.id, camera="ir" if night else "rgb")
-        yield Frame(frame_id=first_id + i, timestamp=ts, description="", image_path=str(path), source="video", telemetry=tel)
+        yield Frame(frame_id=first_id + i, timestamp=ts, description="", image_path=Path(path).as_posix(), source="video", telemetry=tel)

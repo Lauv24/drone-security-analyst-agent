@@ -193,7 +193,7 @@ with tabs[2]:
     al = idx.alerts("info")
     if al:
         df = pd.DataFrame(al)
-        df["time"] = pd.to_datetime(df["ts"])
+        df["time"] = pd.to_datetime(df["ts"], format="ISO8601")
         fig = px.scatter(df, x="time", y="zone", color="severity", color_discrete_map=SEV_COLOR, hover_name="message",
                          size=[14] * len(df), height=300)
         st.plotly_chart(fig, use_container_width=True)
@@ -220,8 +220,8 @@ with tabs[3]:
             for r in tl:
                 by_v.setdefault(r["visit_no"], []).append(r["ts"])
             for v, ts in by_v.items():
-                end = pd.to_datetime(ts[-1]) + pd.Timedelta(minutes=10)
-                spans.append({"object": f"{t['name']} [{t['track_id']}]", "start": pd.to_datetime(ts[0]), "end": end,
+                end = pd.to_datetime(ts[-1], format="ISO8601") + pd.Timedelta(minutes=10)
+                spans.append({"object": f"{t['name']} [{t['track_id']}]", "start": pd.to_datetime(ts[0], format="ISO8601"), "end": end,
                               "visit": f"visit {v}", "category": t["category"]})
         if spans:
             fig = px.timeline(pd.DataFrame(spans), x_start="start", x_end="end", y="object", color="category",
