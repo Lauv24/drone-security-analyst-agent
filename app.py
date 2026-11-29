@@ -14,6 +14,12 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 os.chdir(Path(__file__).resolve().parent)          # relative data/ + config/ paths work from anywhere
+try:                                                # Streamlit Cloud: API keys live in st.secrets
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, str) and _v:
+            os.environ.setdefault(_k, _v)
+except Exception:                                   # no secrets.toml locally -> .env is used instead
+    pass
 
 from drone_agent.agent import SecurityAgent
 from drone_agent.embeddings import embedder_for_index, get_embedder
