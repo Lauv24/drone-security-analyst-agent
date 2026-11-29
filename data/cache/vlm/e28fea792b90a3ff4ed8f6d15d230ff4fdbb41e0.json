@@ -1,0 +1,66 @@
+{
+  "caption": "An aerial view shows a large house with multiple vehicles parked in the driveway and along the roadside.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": null,
+      "state": null,
+      "confidence": 0.98
+    }
+  ],
+  "security_note": null
+}

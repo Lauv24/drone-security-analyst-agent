@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 
 from .index import FrameIndex
-from .llm import get_chat_model
+from .llm import get_chat_model, msg_text
 from .models import SEVERITY_RANK
 
 
@@ -41,7 +41,7 @@ def video_summary(index: FrameIndex, use_llm: bool = True) -> str:
     try:
         msg = llm.invoke("Write ONE sentence (max 45 words) summarising this security drone patrol day for the "
                          "property owner. Mention the most important incidents with times. Facts:\n" + facts)
-        return msg.content.strip() if isinstance(msg.content, str) else template
+        return msg_text(msg).strip() or template
     except Exception:
         return template
 
@@ -81,7 +81,7 @@ def recommendations(index: FrameIndex, use_llm: bool = True) -> list[str]:
         msg = llm.invoke("You are a security consultant. Rewrite these drone-derived recommendations as a prioritised list "
                          "of at most 6 short bullet points for a property owner. Keep tags like [NOW]. One per line, no preamble.\n"
                          + "\n".join(recs))
-        lines = [l.strip(" -*•") for l in msg.content.splitlines() if l.strip()]
+        lines = [l.strip(" -*•") for l in msg_text(msg).splitlines() if l.strip()]
         return lines or recs
     except Exception:
         return recs

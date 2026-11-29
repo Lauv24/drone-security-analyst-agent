@@ -1,0 +1,54 @@
+{
+  "caption": "An aerial view of a private residential property featuring a house, multiple parked vehicles on the driveway and road, and surrounding greenery.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    }
+  ],
+  "security_note": null
+}

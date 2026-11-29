@@ -1,0 +1,35 @@
+{
+  "caption": "An aerial view shows a parked gray vehicle on the paved circular driveway in front of a residential house.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "gray",
+      "make": "Land Rover",
+      "model": "Defender",
+      "plate": null,
+      "attributes": [
+        "roof rack"
+      ],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.98
+    },
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [
+        "blue doors",
+        "tiled roof"
+      ],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    }
+  ],
+  "security_note": null
+}

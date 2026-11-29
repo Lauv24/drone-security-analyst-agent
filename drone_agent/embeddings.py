@@ -61,6 +61,9 @@ class ClipEmbedder:
         self.proc = CLIPProcessor.from_pretrained(model_name)
 
     def _norm(self, x) -> np.ndarray:
+        if not hasattr(x, "detach"):          # transformers >= 5 returns a ModelOutput
+            x = next(v for v in (getattr(x, k, None) for k in ("image_embeds", "text_embeds", "pooler_output"))
+                     if v is not None)
         x = x.detach().cpu().numpy().astype(np.float32)
         return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-9)
 

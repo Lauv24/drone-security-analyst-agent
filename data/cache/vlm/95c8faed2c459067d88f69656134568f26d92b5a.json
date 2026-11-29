@@ -1,0 +1,30 @@
+{
+  "caption": "An aerial view of a residential property with a house and a parked vehicle in the driveway.",
+  "objects": [
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    }
+  ],
+  "security_note": null
+}

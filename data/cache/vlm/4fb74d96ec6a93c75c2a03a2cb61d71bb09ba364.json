@@ -1,0 +1,162 @@
+{
+  "caption": "An aerial view of a parking lot containing multiple parked cars, vans, and motorcycles at night.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "red",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "dark",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "dark",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "van",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    }
+  ],
+  "security_note": null
+}

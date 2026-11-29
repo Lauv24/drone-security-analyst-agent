@@ -21,7 +21,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from ..llm import get_vision_model
+from ..llm import get_vision_model, msg_text
 from ..models import Detection, Frame
 from .text_parser import parse_description
 
@@ -99,7 +99,7 @@ class GeminiPerceiver:
             result = self.structured.invoke([msg])
         except Exception as e:  # quota / schema hiccup -> plain caption fallback
             raw = self.model.invoke([msg])
-            text = raw.content if isinstance(raw.content, str) else json.dumps(raw.content)
+            text = msg_text(raw)
             result = VLMFrameAnalysis(caption=text[:400], security_note=f"structured output failed: {e}"[:200])
         cache_file.write_text(result.model_dump_json(indent=2), encoding="utf-8")
         return result

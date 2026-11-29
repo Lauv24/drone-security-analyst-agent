@@ -1,0 +1,72 @@
+{
+  "caption": "An aerial view shows a large house with a courtyard containing parked vehicles and surrounding green grounds.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [
+        "roof rack"
+      ],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [
+        "roof rack"
+      ],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [
+        "brown roof"
+      ],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    }
+  ],
+  "security_note": null
+}

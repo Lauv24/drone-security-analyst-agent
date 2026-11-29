@@ -1,0 +1,66 @@
+{
+  "caption": "An aerial view of a private residence with a vehicle parked in the driveway and several cars parked along the outer road.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "silver",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.9
+    },
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    }
+  ],
+  "security_note": null
+}

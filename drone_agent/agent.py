@@ -21,7 +21,7 @@ from typing import Optional
 from langchain_core.tools import StructuredTool
 
 from .index import FrameIndex
-from .llm import get_chat_model, provider_name
+from .llm import get_chat_model, msg_text, provider_name
 from .site import Site
 
 SYSTEM = """You are the Security Analyst Agent for a docked patrol drone guarding "{site}".
@@ -223,9 +223,7 @@ class SecurityAgent:
             if isinstance(m, AIMessage) and m.tool_calls:
                 for tc in m.tool_calls:
                     self.last_trace.append(f"{tc['name']}({json.dumps(tc['args'])})")
-        final = out["messages"][-1]
-        text = final.content if isinstance(final.content, str) else " ".join(
-            c.get("text", "") for c in final.content if isinstance(c, dict))
+        text = msg_text(out["messages"][-1])
         self.history += [HumanMessage(question), AIMessage(text)]   # keep only Q/A, not tool chatter
         return text
 

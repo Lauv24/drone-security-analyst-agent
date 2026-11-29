@@ -1,0 +1,126 @@
+{
+  "caption": "An aerial view shows multiple cars and motorcycles parked in a lot, with two individuals standing near the center.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "red",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "moving",
+      "state": null,
+      "confidence": 0.9
+    },
+    {
+      "category": "person",
+      "label": "person",
+      "color": null,
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "standing",
+      "state": null,
+      "confidence": 0.85
+    },
+    {
+      "category": "person",
+      "label": "person",
+      "color": null,
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "standing",
+      "state": null,
+      "confidence": 0.85
+    }
+  ],
+  "security_note": null
+}

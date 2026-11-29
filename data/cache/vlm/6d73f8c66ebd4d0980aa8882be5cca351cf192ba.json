@@ -1,0 +1,66 @@
+{
+  "caption": "An aerial view showing a large parking lot with numerous parked vehicles and a few pedestrians walking.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "white",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "black",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "red",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "blue",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "label": "person",
+      "color": null,
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": "walking",
+      "state": null,
+      "confidence": 0.8
+    }
+  ],
+  "security_note": null
+}

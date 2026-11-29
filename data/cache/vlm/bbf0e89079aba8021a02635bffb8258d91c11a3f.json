@@ -1,0 +1,32 @@
+{
+  "caption": "An aerial view shows a large house and a grey SUV parked on the circular cobblestone driveway.",
+  "objects": [
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    },
+    {
+      "category": "vehicle",
+      "label": "suv",
+      "color": "grey",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [
+        "roof rack"
+      ],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    }
+  ],
+  "security_note": null
+}

@@ -10,3 +10,6 @@ data/benchmark*
 *.pt
 !data/sample_video/
 .streamlit/secrets.toml
+my_notes/
+data/*.log
+yolov8n.pt

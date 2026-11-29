@@ -1,0 +1,30 @@
+{
+  "caption": "An aerial view of a residential property showing a house and a parked SUV in the driveway.",
+  "objects": [
+    {
+      "category": "vehicle",
+      "label": "car",
+      "color": "grey",
+      "make": "Land Rover",
+      "model": "Defender",
+      "plate": null,
+      "attributes": [],
+      "action": "parked",
+      "state": null,
+      "confidence": 0.95
+    },
+    {
+      "category": "structure",
+      "label": "house",
+      "color": "beige",
+      "make": null,
+      "model": null,
+      "plate": null,
+      "attributes": [],
+      "action": null,
+      "state": null,
+      "confidence": 0.99
+    }
+  ],
+  "security_note": null
+}

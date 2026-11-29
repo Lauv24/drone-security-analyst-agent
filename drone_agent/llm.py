@@ -1,4 +1,4 @@
-"""LLM / VLM provider factory (free tiers only).
+﻿"""LLM / VLM provider factory (free tiers only).
 
 Priority: Google Gemini (AI Studio free tier, multimodal) -> Groq (free tier, Llama) -> None.
 When no key is configured the system still runs end-to-end using deterministic
@@ -13,8 +13,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT_GEMINI = "gemini-2.5-flash"
+DEFAULT_GEMINI = "gemini-3.5-flash-lite"
 DEFAULT_GROQ = "llama-3.3-70b-versatile"
+
+
+def msg_text(msg) -> str:
+    """Plain text of an LLM message (Gemini 3 returns a list of content blocks)."""
+    c = getattr(msg, "content", msg)
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list):
+        return "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in c)
+    return str(c)
 
 
 def provider_name() -> str:
@@ -33,8 +43,7 @@ def get_chat_model(temperature: float = 0.0, provider: str | None = None):
         from langchain_google_genai import ChatGoogleGenerativeAI
         key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
         return ChatGoogleGenerativeAI(model=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI),
-                                      temperature=temperature, google_api_key=key,
-                                      max_retries=3, timeout=60)
+                                      google_api_key=key, max_retries=2, timeout=60)
     if provider == "groq":
         from langchain_groq import ChatGroq
         return ChatGroq(model=os.getenv("GROQ_MODEL", DEFAULT_GROQ), temperature=temperature, max_retries=3)
@@ -49,4 +58,4 @@ def get_vision_model():
         return None
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(model=os.getenv("GEMINI_VLM_MODEL", os.getenv("GEMINI_MODEL", DEFAULT_GEMINI)),
-                                  temperature=0.0, google_api_key=key, max_retries=3, timeout=90)
+                                  google_api_key=key, max_retries=2, timeout=90)

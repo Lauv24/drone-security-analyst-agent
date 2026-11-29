@@ -53,14 +53,16 @@ def _blip():
 class LocalPerceiver:
     name = "yolo+blip"
 
-    def __init__(self, conf: float = 0.35, caption: bool = True):
+    def __init__(self, conf: float = 0.2, caption: bool = True, imgsz: int = 1280):
+        # Aerial nadir views = tiny objects; COCO YOLO needs a large input size and low threshold.
         self.conf = conf
         self.caption = caption
+        self.imgsz = imgsz
 
     def perceive(self, frame: Frame, zone_name: str = "unknown") -> tuple[str, list[Detection]]:
         img = Image.open(frame.image_path).convert("RGB")
         dets: list[Detection] = []
-        res = _yolo()(img, conf=self.conf, verbose=False)[0]
+        res = _yolo()(img, conf=self.conf, imgsz=self.imgsz, verbose=False)[0]
         for b in res.boxes:
             cls = res.names[int(b.cls)]
             if cls not in YOLO_MAP:

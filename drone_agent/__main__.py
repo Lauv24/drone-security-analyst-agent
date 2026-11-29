@@ -142,7 +142,10 @@ def cmd_video(a):
     start = datetime.combine(datetime(2026, 11, 28).date(), datetime.strptime(a.start, "%H:%M").time())
     emb = None if a.embedder == "none" else get_embedder(a.embedder)
     pipe = SecurityPipeline(site, FrameIndex(a.db, reset=not a.append), perceiver=get_perceiver(a.perceiver), embedder=emb)
-    for fr in video_frames(a.video, site, start, a.every, a.max_frames, zones=a.zones.split(",") if a.zones else None):
+    last = pipe.index.db.execute("SELECT MAX(frame_id) FROM frames").fetchone()[0]
+    first_id = (last + 1) if last else 100_000
+    for fr in video_frames(a.video, site, start, a.every, a.max_frames, first_id=first_id,
+                           mission_id=f"VID-{Path(a.video).stem}", zones=a.zones.split(",") if a.zones else None):
         res = pipe.process(fr)
         console.print(f"[dim]{fr.timestamp:%H:%M:%S} {res.zone:<14}[/dim] {Path(fr.image_path).name}: {res.caption[:150]}")
         _print_result(res, False)

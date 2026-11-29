@@ -105,7 +105,9 @@ class SecurityPipeline:
                 res.events.append(Event(timestamp=frame.timestamp, frame_id=frame.frame_id, track_id=o.track_id,
                                         event_type="hazard", zone=zone, category=cat, name=o.name,
                                         message=f"{o.name} detected at {zone_name}, {frame.timestamp:%H:%M}."))
-            elif cat == "structure" and o.zone_changed:
+            elif cat == "structure":
+                if not (o.zone_changed and o.detection.state):
+                    continue
                 res.events.append(Event(timestamp=frame.timestamp, frame_id=frame.frame_id, track_id=o.track_id,
                                         event_type="state", zone=zone, category=cat, name=o.name,
                                         message=f"{o.detection.label.capitalize()} at {zone_name} is {o.detection.state}, {frame.timestamp:%H:%M}."))
