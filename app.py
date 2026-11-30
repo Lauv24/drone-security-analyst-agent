@@ -31,7 +31,7 @@ from drone_agent.simulator import PatrolSimulator, read_jsonl, write_jsonl
 from drone_agent.site import Site
 from drone_agent.summary import recommendations, video_summary
 
-st.set_page_config(page_title="Drone Security Analyst", page_icon="🛰️", layout="wide")
+st.set_page_config(page_title="Drone Security Analyst", layout="wide")
 SEV_COLOR = {"critical": "#d62728", "high": "#ff7f0e", "medium": "#e6b800", "low": "#1f77b4", "info": "#7f7f7f"}
 ZONE_FILL = "rgba(120,150,200,0.12)"
 
@@ -80,7 +80,7 @@ def site_map(path_xy=None, current=None, highlights=None) -> go.Figure:
         fig.add_trace(go.Scatter(x=[x], y=[y], mode="markers", marker=dict(size=16, color=color, symbol="diamond"),
                                  name=label, hovertext=label))
     if current:
-        fig.add_trace(go.Scatter(x=[current[0]], y=[current[1]], mode="markers+text", text=["🛰️"], textposition="top center",
+        fig.add_trace(go.Scatter(x=[current[0]], y=[current[1]], mode="markers+text", text=["Drone"], textposition="top center",
                                  marker=dict(size=14, color="#1f77b4"), name="drone"))
     fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), showlegend=False,
                       xaxis=dict(range=[-5, 125], visible=False), yaxis=dict(range=[-5, 85], visible=False, scaleanchor="x"))
@@ -88,7 +88,7 @@ def site_map(path_xy=None, current=None, highlights=None) -> go.Figure:
 
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.title("🛰️ Drone Security Analyst")
+st.sidebar.title("Drone Security Analyst")
 st.sidebar.caption(site().name)
 db_choice = st.sidebar.selectbox("Index", ["data/index.db (simulated day)", "data/video_index.db (real video)"])
 DB = db_choice.split(" ")[0]
@@ -109,7 +109,7 @@ c = st.sidebar.columns(2)
 c[0].metric("Frames", stats["frames"]); c[1].metric("Patrols", stats["missions"])
 c[0].metric("Objects", stats["tracks"]); c[1].metric("Alerts", stats["alerts"])
 
-tabs = st.tabs(["🛰️ Live patrol", "🔎 Frame index", "🚨 Alerts", "🧭 Objects", "🤖 Agent", "🧩 Rules", "🎥 Video frames"])
+tabs = st.tabs(["Live patrol", "Frame index", "Alerts", "Objects", "Agent", "Rules", "Video frames"])
 
 # ------------------------------------------------------------------ live
 with tabs[0]:
@@ -118,7 +118,7 @@ with tabs[0]:
     start_t = cc[0].selectbox("Start at", ["06:00", "11:30", "16:00", "20:30", "23:00", "02:00", "03:30"], index=4)
     n_frames = cc[1].number_input("Frames", 20, 1000, 120, 20)
     speed = cc[2].select_slider("Speed (fps)", [2, 5, 10, 20, 50], value=10)
-    go_btn = cc[3].button("▶ Start live run", type="primary")
+    go_btn = cc[3].button("Start live run", type="primary")
     left, right = st.columns([3, 2])
     map_ph, frame_ph = left.empty(), left.empty()
     alert_ph, log_ph = right.empty(), right.empty()
@@ -245,9 +245,9 @@ with tabs[4]:
     agent: SecurityAgent = st.session_state.agent
     st.caption(f"mode: **{agent.mode}** · tools over the frame index · bounded memory (last {agent.max_history} messages)")
     b1, b2 = st.columns(2)
-    if b1.button("📝 One-sentence video summary"):
+    if b1.button("One-sentence video summary"):
         st.info(video_summary(open_index(DB)))
-    if b2.button("🧠 Recommendations"):
+    if b2.button("Recommendations"):
         for r in recommendations(open_index(DB)):
             st.markdown(f"- {r}")
     st.markdown("Try: *What happened between 23:00 and 03:00?* · *How many times did the blue truck come?* · "

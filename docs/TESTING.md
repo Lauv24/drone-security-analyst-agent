@@ -18,21 +18,21 @@ Run everything: `pytest -q` (42 tests, about 7 s, fully offline – the hash emb
 
 | Time | Scenario | Expected behaviour | Result |
 |---|---|---|---|
-| 06:00–08:40 | Owner's white Innova parked, plate sometimes occluded | One track, recognised as known after plate read, no alert | ✅ |
-| 07:25 / 11:58 | Blue Ford F150 enters, parks, leaves, **returns** | `visit #2` + medium alert "entered 2 times today" at 12:01 | ✅ |
-| 10:00–12:40 | Gardener (green uniform) in backyard | Logged as *Gardener*, no alert | ✅ |
-| 13:30 | Wind gust → altitude 64 m | Medium safety alert | ✅ |
-| 14:00 | Courier + white van | Logged, no alert (daytime) | ✅ |
-| 15:25 | Visitor rings doorbell | Logged, no alert | ✅ |
-| 16:20 | **Smoke** near shed | **Critical** alert with emergency recommendation | ✅ |
-| 17:00 | Dog in backyard | Logged as animal, no alert | ✅ |
-| 20:00–06:00 | Night guard at front door | Known person within allowed hours → no intrusion alert | ✅ |
-| 21:00–23:10 | Gate left open | Medium "gate open after hours" at 21:01 | ✅ |
-| 23:20–00:25 | Person in dark hoodie at gate across 2 patrols | **Critical loitering at 00:01** (dwell 30 min across passes) | ✅ |
-| 02:25 | Person climbing north fence | Critical fence climbing + high perimeter intrusion | ✅ |
-| 03:10 | Black sedan, lights off, no plate | High "unidentified vehicle" at 03:31 | ✅ |
-| 04:00 | Dock charging fault, patrol starts at 27 % | High battery alert, patrol aborted, uncovered zones **not** counted as absences | ✅ |
-| 05:00 | GPS glitch (+45 m) | High geofence alert | ✅ |
+| 06:00–08:40 | Owner's white Innova parked, plate sometimes occluded | One track, recognised as known after plate read, no alert | Pass |
+| 07:25 / 11:58 | Blue Ford F150 enters, parks, leaves, **returns** | `visit #2` + medium alert "entered 2 times today" at 12:01 | Pass |
+| 10:00–12:40 | Gardener (green uniform) in backyard | Logged as *Gardener*, no alert | Pass |
+| 13:30 | Wind gust → altitude 64 m | Medium safety alert | Pass |
+| 14:00 | Courier + white van | Logged, no alert (daytime) | Pass |
+| 15:25 | Visitor rings doorbell | Logged, no alert | Pass |
+| 16:20 | **Smoke** near shed | **Critical** alert with emergency recommendation | Pass |
+| 17:00 | Dog in backyard | Logged as animal, no alert | Pass |
+| 20:00–06:00 | Night guard at front door | Known person within allowed hours → no intrusion alert | Pass |
+| 21:00–23:10 | Gate left open | Medium "gate open after hours" at 21:01 | Pass |
+| 23:20–00:25 | Person in dark hoodie at gate across 2 patrols | **Critical loitering at 00:01** (dwell 30 min across passes) | Pass |
+| 02:25 | Person climbing north fence | Critical fence climbing + high perimeter intrusion | Pass |
+| 03:10 | Black sedan, lights off, no plate | High "unidentified vehicle" at 03:31 | Pass |
+| 04:00 | Dock charging fault, patrol starts at 27 % | High battery alert, patrol aborted, uncovered zones **not** counted as absences | Pass |
+| 05:00 | GPS glitch (+45 m) | High geofence alert | Pass |
 
 ## 3. Dynamic-input and emergency tests
 * **Noise:** 5 % missed detections, 45 % unreadable plates, synonyms (pickup/truck, F-150/F150, man/figure/individual).
