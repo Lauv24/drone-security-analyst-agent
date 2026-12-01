@@ -21,7 +21,7 @@ from typing import Optional
 from langchain_core.tools import StructuredTool
 
 from .index import FrameIndex
-from .llm import get_chat_model, msg_text, provider_name
+from .llm import get_chat_models, msg_text, provider_chain
 from .site import Site
 
 SYSTEM = """You are the Security Analyst Agent for a docked patrol drone guarding "{site}".
@@ -186,8 +186,10 @@ class SecurityAgent:
         self.memory = memory
         self.max_history = max_history
         self.history: list = []
-        self.llm = None if offline else get_chat_model()
-        self.mode = "offline" if self.llm is None else provider_name()
+        # One model per provider; the agent falls back through them (see _build).
+        self.models = [] if offline else get_chat_models()
+        self.llm = self.models[0] if self.models else None
+        self.mode = "offline" if self.llm is None else provider_chain()
         self._agent = None
         self.last_trace: list[str] = []
 
@@ -200,7 +202,12 @@ class SecurityAgent:
         tools = self.tools.as_langchain_tools()
         try:                                             # LangChain >= 1.0
             from langchain.agents import create_agent
-            return create_agent(self.llm, tools, system_prompt=self.system_prompt())
+            middleware = []
+            if len(self.models) > 1:
+                # busy / rate-limited / down model -> next provider in the chain, with the same tools
+                from langchain.agents.middleware import ModelFallbackMiddleware
+                middleware.append(ModelFallbackMiddleware(*self.models[1:]))
+            return create_agent(self.llm, tools, system_prompt=self.system_prompt(), middleware=middleware)
         except ImportError:                              # older: LangGraph prebuilt ReAct agent
             from langgraph.prebuilt import create_react_agent
             return create_react_agent(self.llm, tools, prompt=self.system_prompt())

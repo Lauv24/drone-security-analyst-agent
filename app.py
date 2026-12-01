@@ -24,7 +24,7 @@ except Exception:                                   # no secrets.toml locally ->
 from drone_agent.agent import SecurityAgent
 from drone_agent.embeddings import embedder_for_index, get_embedder
 from drone_agent.index import FrameIndex
-from drone_agent.llm import provider_name
+from drone_agent.llm import provider_chain
 from drone_agent.pipeline import SecurityPipeline
 from drone_agent.rules_nl import backtest, rule_from_text, rule_to_yaml
 from drone_agent.simulator import PatrolSimulator, read_jsonl, write_jsonl
@@ -93,7 +93,7 @@ st.sidebar.caption(site().name)
 db_choice = st.sidebar.selectbox("Index", ["data/index.db (simulated day)", "data/video_index.db (real video)"])
 DB = db_choice.split(" ")[0]
 emb_kind = st.sidebar.selectbox("Embedder (for rebuild)", ["auto", "hash", "clip"], help="auto = CLIP if available")
-st.sidebar.markdown(f"**LLM provider:** `{provider_name()}`")
+st.sidebar.markdown(f"**LLM provider:** `{provider_chain()}`")
 if DB == "data/index.db":
     ensure_sim_index(DB, emb_kind)
 if st.sidebar.button("Rebuild simulated index"):

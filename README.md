@@ -42,6 +42,29 @@ Get a free key at <https://aistudio.google.com/apikey>. A Groq key (<https://con
 Free-tier model names change often; `python scripts/probe_models.py` shows which models your key can use.
 Put the model name in `GEMINI_MODEL` in `.env`.
 
+#### Fallback chain: never stuck on a rate limit
+
+The agent, NL→rule conversion and summaries use a **fallback chain** built from the keys you have:
+`Gemini → Groq → LLM_FALLBACKS`. When a model is busy, rate-limited, down or out of quota, the next one
+answers. The tool-calling agent switches models with the same tools, via LangChain's `ModelFallbackMiddleware`.
+Two free, local routers can be added as fallbacks, or used on their own:
+
+```
+LLM_FALLBACKS=freellmapi,omniroute
+FREELLMAPI_KEY=...        # FreeLLMAPI dashboard -> "Copy API key"   (github.com/tashfeenahmed/freellmapi)
+OMNIROUTE_API_KEY=...     # OmniRoute dashboard -> Endpoints         (github.com/cheaper-inference/OmniRoute)
+```
+
+FreeLLMAPI's desktop port is found automatically; OmniRoute uses its `auto/best-coding` route, which handles
+tool calling. Override with `FREELLMAPI_URL` / `OMNIROUTE_URL` and `FREELLMAPI_MODEL` / `OMNIROUTE_MODEL`.
+Routers get structured output through function calling, since most free models behind them can't do strict
+JSON-schema output. **Vision stays on Gemini**: the routers can't be relied on for images.
+
+Tested live on the simulated day, with the question *"Which vehicles were seen at the main gate today, and at what
+times?"*: OmniRoute alone (1 tool call, correct answer in 8.7 s), FreeLLMAPI alone (4 tool calls, correct and more
+detailed) and an invalid Gemini key falling back to OmniRoute (correct). Both routers turned *"alert me if anyone is
+in the backyard after 10 pm"* into the right rule (`person`, `backyard`, `22:00–06:00`).
+
 ### Run the demo
 
 ```powershell

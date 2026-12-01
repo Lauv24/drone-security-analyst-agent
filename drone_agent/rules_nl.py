@@ -14,7 +14,7 @@ import re
 import yaml
 
 from .index import FrameIndex
-from .llm import get_chat_model
+from .llm import get_structured_model
 from .models import Detection, Observation
 from .rules import RuleEngine, RuleSpec, WhenSpec
 from .site import Site
@@ -30,11 +30,10 @@ Request: "{text}"
 
 
 def rule_from_text(text: str, site: Site) -> RuleSpec:
-    llm = get_chat_model()
+    structured = get_structured_model(RuleSpec)  # falls back through the provider chain
     zones = ", ".join(z.id for z in site.zones)
-    if llm is not None:
+    if structured is not None:
         try:
-            structured = llm.with_structured_output(RuleSpec)
             rule = structured.invoke(PROMPT.format(zones=zones, text=text))
             if rule.when is None and rule.telemetry is None:
                 raise ValueError("empty rule")
