@@ -14,3 +14,6 @@ my_notes/
 videos/
 data/*.log
 yolov8n.pt
+
+# Local Claude Code settings
+.claude/
